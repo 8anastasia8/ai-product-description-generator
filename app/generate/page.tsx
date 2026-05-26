@@ -97,9 +97,7 @@ export default function GeneratePage() {
             </Link>
             <div className="h-4 w-px bg-white/10" />
             <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-500">
-                <BoltIcon className="h-3.5 w-3.5 text-white" />
-              </div>
+              <img src="/favicon.svg" className="h-7 w-7 rounded-lg" alt="" />
               <span className="font-semibold text-white">DescribeAI</span>
             </div>
           </div>

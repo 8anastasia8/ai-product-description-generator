@@ -125,9 +125,7 @@ export default function LandingPage() {
       <nav className="fixed top-4 left-4 right-4 z-50">
         <div className="mx-auto flex max-w-6xl items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-5 py-3 backdrop-blur-md">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500">
-              <BoltIcon className="h-4 w-4 text-white" />
-            </div>
+            <img src="/favicon.svg" className="h-8 w-8 rounded-lg" alt="" />
             <span className="font-semibold text-white">DescribeAI</span>
           </div>
 
@@ -297,8 +295,16 @@ export default function LandingPage() {
           </div>
 
           <div className="relative grid grid-cols-1 gap-10 md:grid-cols-3">
-            {/* Connector line, desktop only */}
-            <div className="absolute top-8 left-[calc(16.67%+1.5rem)] right-[calc(16.67%+1.5rem)] hidden h-px bg-gradient-to-r from-violet-500/20 via-violet-500/50 to-violet-500/20 md:block" />
+            {/* Two connector segments, desktop only — one between each pair of icons.
+                Rendered before the steps so icons layer on top in DOM order. */}
+            <div
+              className="absolute top-8 hidden h-px bg-gradient-to-r from-transparent via-violet-500/20 to-transparent md:block"
+              style={{ left: 'calc(16.67% + 2rem)', right: 'calc(50% + 2rem)' }}
+            />
+            <div
+              className="absolute top-8 hidden h-px bg-gradient-to-r from-transparent via-violet-500/20 to-transparent md:block"
+              style={{ left: 'calc(50% + 2rem)', right: 'calc(16.67% + 2rem)' }}
+            />
 
             {steps.map((step, i) => (
               <div key={step.title} className="relative flex flex-col items-center text-center">
@@ -381,9 +387,7 @@ export default function LandingPage() {
       <footer className="border-t border-white/5 px-4 py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-slate-500 sm:flex-row">
           <div className="flex items-center gap-2">
-            <div className="flex h-6 w-6 items-center justify-center rounded-md bg-brand-500">
-              <BoltIcon className="h-3 w-3 text-white" />
-            </div>
+            <img src="/favicon.svg" className="h-6 w-6 rounded-md" alt="" />
             <span className="text-slate-400">DescribeAI</span>
             <span className="text-slate-700">·</span>
             <span>Built with Next.js · Tailwind · Claude AI</span>

@@ -8,6 +8,9 @@ const jetbrainsMono = JetBrains_Mono({ variable: '--font-jetbrains-mono', subset
 export const metadata: Metadata = {
   title: 'AI Product Description Generator',
   description: 'Generate platform-optimized product descriptions with AI — for Etsy, Amazon, Shopify, and Instagram.',
+  icons: {
+    icon: '/favicon.svg',
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
